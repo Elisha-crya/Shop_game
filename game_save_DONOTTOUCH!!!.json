@@ -1,12 +1,9 @@
 {
-    "cash": 0,
-    "level": 2,
-    "inventory": {
-        "Молоко": 3,
-        "Хлеб": 4,
-        "Яйца": 2
-    },
-    "exp": 20,
+    "cash": 520,
+    "level": 3,
+    "inventory": {},
+    "max_shelves": 5,
+    "exp": 60,
     "prices": {
         "Хлеб": 40,
         "Молоко": 90,
