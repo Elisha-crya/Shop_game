@@ -29,6 +29,10 @@ status = {'Богатый': [75, 100],
           'Состоятельный': [30, 74],
           'Обычный': [0, 29]
 }
+predp = {'пожилой': ['Хлеб', 'Молоко', 'Яйца'],
+         'взрослый': ['Хлеб', 'Молоко', 'Яйца', 'Мясо'],
+         'ребенок': ['Хлеб', 'Молоко']
+}
 coff = {'Богатый': 1.6, 'Состоятельный': 1.3, 'Обычный': 1.15}
 clients = []
 shop_items = {
@@ -76,14 +80,19 @@ def employyer(clients, player):
                 print(f'Ваш инвентарь пуст. Всё выкупили-и-и-и...! Потеряно клиентов: {count - i}')
                 break
             randomizer_stat = randint(0, 100)
-            randomizer_age = randint(0, 100)
             for key, (min_item, max_item) in status.items():
                 if min_item <= randomizer_stat <= max_item:
                     stat_res = key
-            for key, (min_item, max_item) in ages.items():
-                if min_item <= randomizer_age <= max_item:
-                    age_res = key
-            product = choice(list(player['inventory'].keys()))
+            avaluable = []
+            while len(avaluable) == 0:
+                randomizer_age = randint(0, 100)
+                for key, (min_item, max_item) in ages.items():
+                    if min_item <= randomizer_age <= max_item:
+                        age_res = key
+                for i in player['inventory']:
+                    if i in predp[age_res]:
+                        avaluable.append(i)
+            product = choice(avaluable)
             clients.append({stat_res: age_res})
             print(f'Клиент {stat_res.lower()} {age_res} хочет купить {product.lower()}.')
             if base_price[product]['Цена'] * coff[stat_res] >= player['prices'][product]:
