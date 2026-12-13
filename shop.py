@@ -10,8 +10,8 @@ from random import *
 import json
 import os
 
-# for i in track(range(13), description = 'Загрузка...'):
-    # time.sleep(0.27)
+for i in track(range(13), description = 'Загрузка...'):
+    time.sleep(0.27)
 
 def clear():
     print("\033[2J\033[3J\033[H", end="", flush=True)
@@ -75,38 +75,50 @@ def employyer(clients, player):
     else:
         count = randint(1, 4)
         print(f'Сейчас клиентов: {count}')
+        print('')
+
         for i in range(count):
             if len(player['inventory']) == 0:
                 print(f'Ваш инвентарь пуст. Всё выкупили-и-и-и...! Потеряно клиентов: {count - i}')
                 break
-            randomizer_stat = randint(0, 100)
-            for key, (min_item, max_item) in status.items():
-                if min_item <= randomizer_stat <= max_item:
-                    stat_res = key
+
             avaluable = []
             while len(avaluable) == 0:
+                randomizer_stat = randint(0, 100)
+                for key, (min_item, max_item) in status.items():
+                    if min_item <= randomizer_stat <= max_item:
+                        stat_res = key
+
                 randomizer_age = randint(0, 100)
                 for key, (min_item, max_item) in ages.items():
                     if min_item <= randomizer_age <= max_item:
                         age_res = key
+
                 for i in player['inventory']:
                     if i in predp[age_res]:
                         avaluable.append(i)
+
+                if len(avaluable) == 0:
+                    print(stat_res, age_res, 'прошел мимо, ведь не нашел того, что ему нужно...')
+
             product = choice(avaluable)
             clients.append({stat_res: age_res})
             print(f'Клиент {stat_res.lower()} {age_res} хочет купить {product.lower()}.')
             if base_price[product]['Цена'] * coff[stat_res] >= player['prices'][product]:
                 print(stat_res, age_res,': Я могу купить это. Покупаю.')
+                print('')
 
                 player['inventory'][product] -= 1
                 player['cash'] += player['prices'][product]
                 print(f'Вы успешно продали {product.lower()}, ваши деньги: {player['cash']}.')
                 exp_add(player)
+                print('')
                 if player['inventory'][product] == 0:
                     del player['inventory'][product]
                     print(f'У вас закончился {product.lower()}, сходите и купите ещё!')
             else:
                 print(stat_res, age_res,': Я не куплю это, слишком дорого! Я бы купил за цену чуть поменьше...')
+                print('')
         
 
 def buying_items(shop_items, base_price, buy, player):
