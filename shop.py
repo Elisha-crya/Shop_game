@@ -62,7 +62,7 @@ player = {'cash': 150,
           'inventory': {},
           'max_shelves': 5,
           'exp': 0,
-          'loyal': 5,
+          'loyal': 50,
           'prices': {'Хлеб': 40, 'Молоко': 80, 'Яйца': 100, 'Мясо': 150}
 }
 
@@ -74,6 +74,12 @@ def exp_add(player):
         player['exp'] -= need_exp
         player['level'] += 1
         print(f'Поздравляю! Ты повысил уровень. Твой уровень: {player['level']}')
+
+def loyal_change(player, amount):
+    if player['loyal'] >= 100 or player['loyal'] <= 0:
+        print('')
+    else:
+        player['loyal'] += amount
 
 def employyer(clients, player):
     clients.clear()
@@ -108,6 +114,7 @@ def employyer(clients, player):
                         avaluable.append(i)
 
                 if len(avaluable) == 0:
+                    loyal_change(player, -1)
                     print(stat_res, age_res, 'прошел мимо, ведь не нашел того, что ему нужно... 🚶🏻‍♂️')
 
             product = choice(avaluable)
@@ -115,7 +122,7 @@ def employyer(clients, player):
             print(f'Клиент {stat_res.lower()} {age_res} хочет купить {product.lower()}.')
             if base_price[product]['Цена'] * coff[stat_res] >= player['prices'][product]:
                 print(stat_res, age_res,': Я могу купить это. Покупаю. ✅')
-                print('')
+                loyal_change(player, 2)
 
                 player['inventory'][product] -= 1
                 player['cash'] += player['prices'][product]
@@ -133,7 +140,7 @@ def employyer(clients, player):
                     print(f'У вас закончился {product.lower()}, сходите и купите ещё!')
             else:
                 print(stat_res, age_res,': Я не куплю это, слишком дорого! Я бы купил за цену чуть поменьше... ❌')
-                print('')
+                loyal_change(player, -6)
         
 
 def buying_items(shop_items, base_price, buy, player):
@@ -175,9 +182,9 @@ main = int(input('Добро пожаловать в ваш магазин! \n 1
 while main != 3:
     if main == 1:
         if is_open == True:
-            shop = int(input(f'Вы в своем магазине. \n 1. Поменять цены. \n 2. Закрыть магазин (сейчас доступен для клиентов). \n 3. Обслужить клиентов. \n 4. Выйти из магазина. \n На ваших полках сейчас: {player['inventory']} \n Ваш уровень: {player['level']}; Введите: '))
+            shop = int(input(f'Вы в своем магазине. \n 1. Поменять цены. \n 2. Закрыть магазин (сейчас доступен для клиентов). \n 3. Обслужить клиентов. \n 4. Выйти из магазина. \n На ваших полках сейчас: {player['inventory']} \n Ваш уровень: {player['level']} \n Ваша лояльность: {player['loyal']}; Введите: '))
         else:
-            shop = int(input(f'Вы в своем магазине. \n 1. Поменять цены. \n 2. Открыть магазин (сейчас не доступен для клиентов). \n 3. Обслужить клиентов. \n 4. Выйти из магазина. \n На ваших полках сейчас: {player['inventory']} \n Ваш уровень: {player['level']}; Введите: '))
+            shop = int(input(f'Вы в своем магазине. \n 1. Поменять цены. \n 2. Открыть магазин (сейчас не доступен для клиентов). \n 3. Обслужить клиентов. \n 4. Выйти из магазина. \n На ваших полках сейчас: {player['inventory']} \n Ваш уровень: {player['level']} \n Ваша лояльность: {player['loyal']}; Введите: '))
         while shop != 4:
             if shop == 1:
                 change_prices(player)
@@ -191,9 +198,9 @@ while main != 3:
             elif shop == 3:
                 employyer(clients, player)
             if is_open == True:
-                shop = int(input(f'Вы в своем магазине. \n 1. Поменять цены. \n 2. Закрыть магазин (сейчас доступен для клиентов). \n 3. Обслужить клиентов. \n 4. Выйти из магазина. \n На ваших полках сейчас: {player['inventory']} \n Ваш уровень: {player['level']}; Введите: '))
+                shop = int(input(f'Вы в своем магазине. \n 1. Поменять цены. \n 2. Закрыть магазин (сейчас доступен для клиентов). \n 3. Обслужить клиентов. \n 4. Выйти из магазина. \n На ваших полках сейчас: {player['inventory']} \n Ваш уровень: {player['level']}\n Ваша лояльность: {player['loyal']}; Введите: '))
             else:
-                shop = int(input(f'Вы в своем магазине. \n 1. Поменять цены. \n 2. Открыть магазин (сейчас не доступен для клиентов). \n 3. Обслужить клиентов. \n 4. Выйти из магазина. \n На ваших полках сейчас: {player['inventory']} \n Ваш уровень: {player['level']}; Введите: '))
+                shop = int(input(f'Вы в своем магазине. \n 1. Поменять цены. \n 2. Открыть магазин (сейчас не доступен для клиентов). \n 3. Обслужить клиентов. \n 4. Выйти из магазина. \n На ваших полках сейчас: {player['inventory']} \n Ваш уровень: {player['level']}\n Ваша лояльность: {player['loyal']}; Введите: '))
     elif main == 2:
         buy = int(input(f'Вы на складе. Что хотите купить: \n 1. Булочка. \n 2. Хлеб. \n 3. Макароны. \n 4. Рис. \n 5. Яйца. \n 6. Шоколад. \n 7. Консервы. \n 8. Кофе. \n 9. Уйдем со склада. \n На ваших полках сейчас: {player['inventory']}, Ваши деньги: {player['cash']}; Введите: '))
         while buy != 9:
